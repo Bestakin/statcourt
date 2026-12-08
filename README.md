@@ -2,7 +2,7 @@
 
 A basketball player comparison and analytics tool, covering both the **WNBA** and **NBA**. Line up any two players, any season since they entered the league, or their full careers, and see how they stack up.
 
-**Live demo:** https://statcourt-1.onrender.com
+**Live demo:** https://getstatcourt.com/basketball?year=2026&mode=season&league=WNBA 
 
 ---
 
