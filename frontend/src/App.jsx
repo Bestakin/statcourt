@@ -508,6 +508,12 @@ export default function App() {
           </div>
         ) : null}
       </main>
+      <footer className="max-w-6xl mx-auto px-6 py-8 text-center text-xs text-ink-faint font-body">
+        Basketball data from{' '}
+        <a href="https://www.basketball-reference.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ball transition-colors">
+          Basketball Reference
+        </a>{' '}(Sports Reference LLC).
+      </footer>
     </div>
   )
 }

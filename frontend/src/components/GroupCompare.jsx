@@ -215,7 +215,7 @@ function GroupPicker({ title, accent, colorClass, players, onChange, league, tak
                     className="w-full flex items-center gap-3 px-3 py-2 hover:bg-court-line/50 text-left transition-colors">
                     <Avatar name={p.name} size={24} />
                     <span className="text-sm text-ink-primary font-body">{p.name}</span>
-                    <span className="ml-auto text-xs text-ink-faint font-mono">{p.draft_year ?? '—'}</span>
+                    <span className="ml-auto text-xs text-ink-faint font-mono">{p.draft_year ? seasonLabel(p.league, p.draft_year) : '—'}</span>
                   </button>
                 </li>
               ))}

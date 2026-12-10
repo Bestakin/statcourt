@@ -32,7 +32,7 @@ function buildLabel(v, league) {
   if (v.position) parts.push(`Pos: ${v.position}`)
   if (v.team) parts.push(`Team: ${v.team.toUpperCase()}`)
   if (v.seasonYear) parts.push(`Season ${seasonLabel(league, v.seasonYear)}`)
-  if (v.draftYear) parts.push(`Drafted ${v.draftYear}`)
+  if (v.draftYear) parts.push(`First season ${seasonLabel(league, v.draftYear)}`)
   const filterText = parts.length > 0 ? parts.join(', ') : 'All seasons'
   return `${league} Seasons: ${filterText}`
 }

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { searchPlayers } from '../api'
 import Avatar from './Avatar'
 import TeamBadge from './TeamBadge'
+import { seasonLabel } from '../seasonLabel'
 
 export default function PlayerSearch({ label, selectedPlayer, onSelect, align = 'left', league = 'WNBA', seasonTeam, onDraftYearClick }) {
   const [query, setQuery] = useState('')
@@ -52,16 +53,16 @@ export default function PlayerSearch({ label, selectedPlayer, onSelect, align = 
             <div className={`flex items-center gap-2 mt-1 ${align === 'right' ? 'sm:flex-row-reverse' : ''}`}>
               {displayTeam && <TeamBadge abbr={displayTeam} league={selectedPlayer.league} />}
               <span className="text-sm text-ink-muted font-body">
-                {selectedPlayer.position || '—'} · Drafted{' '}
+                {selectedPlayer.position || '—'} · {selectedPlayer.league === 'NBA' ? 'First NBA season' : 'First season'}{' '}
                 {selectedPlayer.draft_year && onDraftYearClick ? (
                   <button
                     onClick={() => onDraftYearClick(selectedPlayer.draft_year)}
                     className="underline underline-offset-2 hover:text-ball transition-colors"
                   >
-                    {selectedPlayer.draft_year}
+                    {seasonLabel(selectedPlayer.league, selectedPlayer.draft_year)}
                   </button>
                 ) : (
-                  selectedPlayer.draft_year ?? '—'
+                  selectedPlayer.draft_year ? seasonLabel(selectedPlayer.league, selectedPlayer.draft_year) : '—'
                 )}
               </span>
             </div>
@@ -98,7 +99,7 @@ export default function PlayerSearch({ label, selectedPlayer, onSelect, align = 
               >
                 <Avatar name={p.name} size={32} />
                 <span className="font-body text-sm text-ink-primary">{p.name}</span>
-                <span className="ml-auto text-xs text-ink-faint font-mono">{p.draft_year ?? '—'}</span>
+                <span className="ml-auto text-xs text-ink-faint font-mono">{p.draft_year ? seasonLabel(p.league, p.draft_year) : '—'}</span>
               </button>
             </li>
           ))}
